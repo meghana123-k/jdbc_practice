@@ -1,15 +1,18 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+package com.jdbc;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        StudentDAO dao = new StudentDAO();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        // Adjust these calls as you like
+        dao.addStudent("Meghana", "meghana@example.com", 21);
+        dao.addStudent("Ravi", "ravi@example.com", 19);
+        dao.addStudent("Anjali", "anjali@example.com", 20);
+
+        dao.updateStudentAge(2, 22);
+        dao.getAllStudents();
+        dao.getStudentById(1);
+        dao.deleteStudent(3);
+        dao.getAllStudents();
     }
 }
