@@ -3,36 +3,32 @@ package main.java.com.jdbc;
 import java.sql.*;
 
 public class StudentDAO {
-
     public void addStudent(String name, String email, int age) {
-        String sql = "INSERT INTO students(name, email, age) VALUES(?, ?, ?)";
+        String sql = "Insert into students(name, email, age) values(?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+            PreparedStatement ps = conn.prepareStatement(sql))
+        {
             ps.setString(1, name);
             ps.setString(2, email);
             ps.setInt(3, age);
             int rows = ps.executeUpdate();
-            System.out.println(rows + " row(s) inserted.");
-        } catch (SQLException e) {
+            System.out.println(rows+ "row(s) executed");
+        } catch (SQLException e){
             e.printStackTrace();
         }
     }
-
     public void updateStudentAge(int id, int age) {
-        String sql = "UPDATE students SET age=? WHERE student_id=?";
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        String sql = "update students set age=? where student_id = ?";
+        try(Connection conn = DBConnection.getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, age);
-            ps.setInt(2, id);
+            ps.setInt(2,id);
             int rows = ps.executeUpdate();
-            System.out.println(rows + " row(s) updated.");
-        } catch (SQLException e) {
+            System.out.println(rows+ "row(s) executed");
+        } catch (SQLException e){
             e.printStackTrace();
         }
     }
-
     public void deleteStudent(int id) {
         String sql = "DELETE FROM students WHERE student_id=?";
         try (Connection conn = DBConnection.getConnection();
@@ -85,9 +81,5 @@ public class StudentDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-    }
-
-    public void getEmployeesWithSalaryAbove(double minSalary) {
-        // This method is placeholder for assignment consistency — not used here.
     }
 }
