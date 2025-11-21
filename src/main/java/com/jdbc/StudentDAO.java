@@ -1,4 +1,4 @@
-package com.jdbc;
+package main.java.com.jdbc;
 
 import java.sql.*;
 

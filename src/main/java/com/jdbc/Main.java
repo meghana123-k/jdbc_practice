@@ -1,4 +1,4 @@
-package com.jdbc;
+package main.java.com.jdbc;
 
 public class Main {
     public static void main(String[] args) {
